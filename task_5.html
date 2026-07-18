@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthPulse Weather Monitor</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#26c6da,#00796b);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:100%;
+max-width:700px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+color:#00796b;
+margin-bottom:10px;
+}
+
+.subtitle{
+margin-bottom:25px;
+color:#555;
+}
+
+input{
+width:250px;
+padding:12px;
+border:2px solid #26c6da;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 20px;
+background:#0077b6;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-left:10px;
+font-size:16px;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.weather-card{
+display:none;
+margin-top:25px;
+background:#f4f7f9;
+padding:25px;
+border-radius:15px;
+}
+
+.weather-card h2{
+color:#00796b;
+margin-bottom:15px;
+}
+
+.info{
+font-size:18px;
+margin:10px 0;
+}
+
+.tip{
+margin-top:20px;
+padding:15px;
+background:#d9f7fa;
+border-radius:10px;
+font-weight:bold;
+color:#00796b;
+}
+
+.footer{
+margin-top:20px;
+color:#666;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌦 HealthPulse Weather Monitor</h1>
+
+<p class="subtitle">
+Check Weather Conditions & Health Recommendations
+</p>
+
+<input
+type="text"
+id="city"
+placeholder="Enter City Name">
+
+<button onclick="checkWeather()">
+Check Weather
+</button>
+
+<div class="weather-card" id="weatherCard">
+
+<h2 id="cityName"></h2>
+
+<div class="info" id="temp"></div>
+
+<div class="info" id="condition"></div>
+
+<div class="info" id="humidity"></div>
+
+<div class="info" id="wind"></div>
+
+<div class="tip" id="healthTip"></div>
+
+</div>
+
+<div class="footer">
+HealthPulse | Fitness & Healthcare Tracker
+</div>
+
+</div>
+
+<script>
+
+function checkWeather(){
+
+let city =
+document.getElementById("city").value.toLowerCase();
+
+if(city==""){
+alert("Please enter a city name");
+return;
+}
+
+let temperature;
+let humidity;
+let wind;
+let condition;
+
+switch(city){
+
+case "chennai":
+temperature=35;
+humidity=72;
+wind=15;
+condition="Sunny";
+break;
+
+case "madurai":
+temperature=34;
+humidity=68;
+wind=12;
+condition="Partly Cloudy";
+break;
+
+case "coimbatore":
+temperature=28;
+humidity=60;
+wind=10;
+condition="Cloudy";
+break;
+
+case "bangalore":
+temperature=25;
+humidity=55;
+wind=8;
+condition="Pleasant";
+break;
+
+case "mumbai":
+temperature=31;
+humidity=80;
+wind=20;
+condition="Humid";
+break;
+
+default:
+temperature=27;
+humidity=65;
+wind=10;
+condition="Normal";
+}
+
+document.getElementById("weatherCard").style.display="block";
+
+document.getElementById("cityName").innerHTML =
+city.toUpperCase();
+
+document.getElementById("temp").innerHTML =
+"🌡 Temperature : " + temperature + " °C";
+
+document.getElementById("condition").innerHTML =
+"☁ Condition : " + condition;
+
+document.getElementById("humidity").innerHTML =
+"💧 Humidity : " + humidity + "%";
+
+document.getElementById("wind").innerHTML =
+"💨 Wind Speed : " + wind + " km/h";
+
+let advice="";
+
+if(temperature>=35){
+
+advice=
+"🥵 Stay hydrated and avoid outdoor workouts during afternoon.";
+
+}
+else if(temperature>=28){
+
+advice=
+"🏃 Good weather for jogging, walking and cycling.";
+
+}
+else{
+
+advice=
+"😊 Pleasant weather for outdoor fitness activities.";
+
+}
+
+document.getElementById("healthTip").innerHTML =
+advice;
+
+}
+
+</script>
+
+</body>
+</html>
